@@ -10,7 +10,11 @@
 Я рад, что в этом году мы стали ближе и что ты появилась в моей жизни.
 Пусть новый год принесёт тебе много радости, улыбок и исполнения желаний.
 Я хочу, чтобы впереди у нас было ещё много прогулок, разговоров и счастливых воспоминаний.
-С Новым годом! ❤️</p><div class="music-note">♫ Наша песня (добавим позже)</div></
+С Новым годом! ❤️
+</p>
+<div class="music-note">♫ Наша песня ❤️</div>
+<audio id="song" src="./music/music.mp3" preload="auto"></audio>
+</section>
 <section class="photos" id="photos">
   <h2>Наши моменты ✨</h2>
   <div class="gallery">
@@ -22,5 +26,5 @@
   <div class="caption">Каждый из этих моментов мне дорог.</div>
 </section>
 <div class="caption">Сделано с теплом специально для тебя ✨</div></main>
-<script>const snow=document.getElementById('snow');for(let i=0;i<36;i++){const f=document.createElement('span');f.className='flake';f.textContent='❄';f.style.left=Math.random()*100+'%';f.style.animationDuration=(7+Math.random()*9)+'s';f.style.animationDelay=(-Math.random()*15)+'s';f.style.fontSize=(9+Math.random()*13)+'px';snow.appendChild(f)}document.getElementById('reveal').addEventListener('click',()=>{document.getElementById('letter').style.display='block';document.getElementById('photos').style.display='block';document.getElementById('reveal').textContent='С Новым годом ❤️';document.getElementById('reveal').disabled=true})</script>
+<script>const snow=document.getElementById('snow');for(let i=0;i<36;i++){const f=document.createElement('span');f.className='flake';f.textContent='❄';f.style.left=Math.random()*100+'%';f.style.animationDuration=(7+Math.random()*9)+'s';f.style.animationDelay=(-Math.random()*15)+'s';f.style.fontSize=(9+Math.random()*13)+'px';snow.appendChild(f)}document.getElementById('reveal').addEventListener('click',()=>{document.getElementById('letter').style.display='block';document.getElementById('photos').style.display='block';document.getElementById('song').play().catch(()=>{});document.getElementById('reveal').textContent='С Новым годом ❤️';document.getElementById('reveal').disabled=true})</script>
 </body></html>
