@@ -5,10 +5,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#170d17">
-<title>Для тебя ❤️</title>
+<title>Наша маленькая история ❤️</title>
 
 <style>
-:root{--gold:#f6d99a;--cream:#fff4e8}
+:root{
+--gold:#f6d99a;
+--cream:#fff4e8;
+--red:#7b263d;
+--green:#234b38;
+}
+
 *{box-sizing:border-box}
 
 body{
@@ -17,58 +23,101 @@ min-height:100vh;
 color:var(--cream);
 font-family:Georgia,serif;
 background:
-radial-gradient(circle at 15% 10%,#623348 0,transparent 28%),
-radial-gradient(circle at 85% 80%,#3e2845 0,transparent 30%),
-linear-gradient(145deg,#120b16,#291522 55%,#100d19);
-overflow-x:hidden
+radial-gradient(ellipse at 50% 0%,#774052 0%,transparent 48%),
+radial-gradient(circle at 10% 65%,#234b38 0%,transparent 30%),
+radial-gradient(circle at 90% 85%,#572b43 0%,transparent 35%),
+linear-gradient(145deg,#100b13,#351723 55%,#101b18);
+overflow-x:hidden;
 }
 
 .snow{
 position:fixed;
 inset:0;
 pointer-events:none;
-overflow:hidden
+overflow:hidden;
+z-index:5;
 }
 
 .flake{
 position:absolute;
 top:-10vh;
 color:#fff8f4;
-opacity:.7;
-animation:fall linear infinite
+opacity:.8;
+animation:fall linear infinite;
 }
 
 @keyframes fall{
 to{transform:translateY(115vh) rotate(360deg)}
 }
 
+/* Золотые огоньки */
+.lights{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:35px;
+z-index:4;
+pointer-events:none;
+display:flex;
+justify-content:space-around;
+}
+
+.lights span{
+width:7px;
+height:12px;
+margin-top:5px;
+border-radius:50%;
+background:#f6d99a;
+box-shadow:0 0 12px 4px #f6d99a88;
+animation:twinkle 1.5s infinite alternate;
+}
+
+.lights span:nth-child(2n){
+background:#e99bb4;
+box-shadow:0 0 12px 4px #e99bb488;
+animation-delay:.5s;
+}
+
+.lights span:nth-child(3n){
+background:#b8d9a7;
+box-shadow:0 0 12px 4px #b8d9a788;
+animation-delay:.9s;
+}
+
+@keyframes twinkle{
+from{opacity:.35}
+to{opacity:1}
+}
+
 .wrap{
 position:relative;
 width:min(720px,92%);
 margin:auto;
-padding:54px 0 60px;
-text-align:center
+padding:65px 0 60px;
+text-align:center;
 }
 
 .eyebrow{
 color:var(--gold);
 letter-spacing:3px;
 text-transform:uppercase;
-font:12px Arial
+font:12px Arial;
 }
 
 .title{
 font-size:clamp(36px,9vw,64px);
 line-height:1.08;
 margin:18px 0 12px;
-font-weight:normal
+font-weight:normal;
+text-shadow:0 0 25px #f6d99a33;
 }
 
 .intro{
 color:#f3dce5;
 font:16px/1.7 Arial;
 max-width:470px;
-margin:0 auto 28px
+margin:0 auto 28px;
 }
 
 button{
@@ -79,7 +128,7 @@ border-radius:999px;
 padding:15px 30px;
 font-size:16px;
 cursor:pointer;
-box-shadow:0 8px 30px #e9a9bd35
+box-shadow:0 8px 30px #e9a9bd35;
 }
 
 #letter{
@@ -87,11 +136,11 @@ display:none;
 margin:35px auto 0;
 padding:26px 22px;
 max-width:580px;
-border:1px solid #f4d6df55;
+border:1px solid #f4d6df66;
 border-radius:22px;
 background:#ffffff0d;
 backdrop-filter:blur(8px);
-animation:appear .8s ease both
+animation:appear .8s ease both;
 }
 
 @keyframes appear{
@@ -102,104 +151,128 @@ to{opacity:1;transform:translateY(0)}
 #letter p{
 font:16px/1.85 Arial;
 color:#fff0f2;
-white-space:pre-line
+white-space:pre-line;
 }
 
 .heart{
 color:#f4a9c1;
-font-size:26px
-}
-
-.photos{
-display:none;
-margin:28px auto 0
-}
-
-.photos h2{
-font-weight:normal;
-color:var(--gold);
-font-size:26px
-}
-
-.gallery{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:12px
-}
-
-.gallery img{
-width:100%;
-aspect-ratio:4/5;
-object-fit:cover;
-border:7px solid #fff8ef;
-border-bottom-width:22px;
-border-radius:3px;
-box-shadow:0 8px 25px #0005;
-opacity:0
-}
-
-.gallery img:nth-child(odd){--angle:-2deg}
-.gallery img:nth-child(even){--angle:2deg}
-
-@keyframes photoReveal{
-from{
-opacity:0;
-transform:translateY(40px) scale(.8) rotate(var(--angle))
-}
-to{
-opacity:1;
-transform:translateY(0) scale(1) rotate(var(--angle))
-}
-}
-
-.gallery img{
-animation:photoReveal 1s ease forwards
-}
-
-.gallery img:nth-child(1){animation-delay:.2s}
-.gallery img:nth-child(2){animation-delay:.6s}
-.gallery img:nth-child(3){animation-delay:1s}
-.gallery img:nth-child(4){animation-delay:1.4s}
-
-.caption{
-font:12px Arial;
-color:#e8cbd5;
-margin-top:18px
+font-size:26px;
 }
 
 .music-note{
 font:13px Arial;
 color:#f0cbd8;
-margin-top:18px
+margin-top:18px;
 }
 
 audio{display:none}
 
-/* Счётчик дней */
+/* Счётчик */
 .counter{
 margin:28px auto 0;
 padding:22px 15px;
 max-width:400px;
-border:1px solid #f4d6df55;
+border:1px solid #f4d6df66;
 border-radius:20px;
-background:#ffffff0d
+background:linear-gradient(135deg,#ffffff12,#ffffff05);
+backdrop-filter:blur(5px);
 }
 
 .counter-title{
 color:var(--gold);
 font:14px Arial;
-letter-spacing:1px
+letter-spacing:1px;
 }
 
 .counter-number{
 font-size:48px;
 color:#f6c6d7;
-margin:12px 0 5px
+margin:12px 0 5px;
 }
 
 .counter-subtitle{
 font:13px Arial;
-color:#f3dce5
+color:#f3dce5;
+}
+
+/* Галерея */
+.photos{
+display:none;
+margin:35px auto 0;
+}
+
+.photos h2{
+font-weight:normal;
+color:var(--gold);
+font-size:27px;
+margin-bottom:25px;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:25px 15px;
+align-items:center;
+}
+
+/* Новогодние полароиды */
+.polaroid{
+position:relative;
+padding:9px 9px 25px;
+background:#fff8ec;
+border-radius:3px;
+box-shadow:0 9px 25px #0007;
+opacity:0;
+border:2px solid #d9bd83;
+}
+
+.polaroid:nth-child(odd){--angle:-3deg}
+.polaroid:nth-child(even){--angle:3deg}
+
+.polaroid img{
+display:block;
+width:100%;
+aspect-ratio:4/5;
+object-fit:cover;
+border:1px solid #e5d5bd;
+}
+
+.polaroid::after{
+content:"✦  ❄  ✦";
+position:absolute;
+bottom:4px;
+left:0;
+width:100%;
+text-align:center;
+font-size:13px;
+letter-spacing:5px;
+color:#a17a37;
+}
+
+@keyframes photoReveal{
+from{
+opacity:0;
+transform:translateY(40px) scale(.8) rotate(var(--angle));
+}
+to{
+opacity:1;
+transform:translateY(0) scale(1) rotate(var(--angle));
+}
+}
+
+.polaroid{
+animation:photoReveal 1s ease forwards;
+}
+
+.polaroid:nth-child(1){animation-delay:.2s}
+.polaroid:nth-child(2){animation-delay:.6s}
+.polaroid:nth-child(3){animation-delay:1s}
+.polaroid:nth-child(4){animation-delay:1.4s}
+
+.caption{
+font:12px Arial;
+color:#e8cbd5;
+margin-top:20px;
 }
 
 /* Сердечки при касании */
@@ -208,24 +281,32 @@ position:fixed;
 z-index:9999;
 pointer-events:none;
 font-size:24px;
-animation:heartFly 1.2s ease-out forwards
+animation:heartFly 1.2s ease-out forwards;
 }
 
 @keyframes heartFly{
 0%{
 opacity:1;
-transform:translate(-50%,-50%) scale(.5)
+transform:translate(-50%,-50%) scale(.5);
 }
 50%{opacity:1}
 100%{
 opacity:0;
-transform:translate(calc(-50% + var(--drift)),-110px) scale(1.5)
+transform:translate(calc(-50% + var(--drift)),-110px) scale(1.5);
 }
 }
+
 </style>
 </head>
 
 <body>
+
+<div class="lights">
+<span></span><span></span><span></span>
+<span></span><span></span><span></span>
+<span></span><span></span><span></span>
+<span></span><span></span><span></span>
+</div>
 
 <div class="snow" id="snow"></div>
 
@@ -264,35 +345,32 @@ transform:translate(calc(-50% + var(--drift)),-110px) scale(1.5)
 
 </section>
 
-<!-- Счётчик -->
-<section class="counter">
-
-<div class="counter-title">МЫ ВМЕСТЕ УЖЕ ❤️</div>
-
-<div class="counter-number" id="days">0</div>
-
-<div class="counter-subtitle">
-дней нашей маленькой истории
-</div>
-
-</section>
-
-<!-- Фотографии -->
 <section class="photos" id="photos">
 
-<h2>Наши моменты ✨</h2>
+<h2>Наши зимние воспоминания ✨</h2>
 
 <div class="gallery">
 
+<div class="polaroid">
 <img src="./photos/photo1.jpg" alt="Наше фото 1">
+</div>
+
+<div class="polaroid">
 <img src="./photos/photo2.jpg" alt="Наше фото 2">
+</div>
+
+<div class="polaroid">
 <img src="./photos/photo3.jpg" alt="Наше фото 3">
+</div>
+
+<div class="polaroid">
 <img src="./photos/photo4.jpg" alt="Наше фото 4">
+</div>
 
 </div>
 
 <div class="caption">
-Каждый из этих моментов мне дорог.
+Каждый из этих моментов мне дорог. ❤️
 </div>
 
 </section>
@@ -364,14 +442,14 @@ document.getElementById('reveal').disabled=true;
 
 });
 
-// Сердечки при нажатии
+// Сердечки при касании
 document.addEventListener('pointerdown',(event)=>{
 
 const heart=document.createElement('span');
 
 heart.className='tap-heart';
 
-const hearts=['❤️'];
+const hearts=['❤️','💕','💗','♡','💖'];
 
 heart.textContent=hearts[
 Math.floor(Math.random()*hearts.length)
