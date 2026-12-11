@@ -10,84 +10,302 @@
 <style>
 :root{--gold:#f6d99a;--cream:#fff4e8}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,serif;background:radial-gradient(circle at 15% 10%,#623348 0,transparent 28%),radial-gradient(circle at 85% 80%,#3e2845 0,transparent 30%),linear-gradient(145deg,#120b16,#291522 55%,#100d19);overflow-x:hidden}
-.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-.flake{position:absolute;top:-10vh;color:#fff8f4;opacity:.7;animation:fall linear infinite}
-@keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}
-.wrap{position:relative;width:min(720px,92%);margin:auto;padding:54px 0 60px;text-align:center}
-.eyebrow{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font:12px Arial}
-.title{font-size:clamp(36px,9vw,64px);line-height:1.08;margin:18px 0 12px;font-weight:normal}
-.intro{color:#f3dce5;font:16px/1.7 Arial;max-width:470px;margin:0 auto 28px}
-button{border:1px solid #f5c8d7;color:#291522;background:linear-gradient(135deg,#f8d8df,#e9a9bd);border-radius:999px;padding:15px 30px;font-size:16px;cursor:pointer;box-shadow:0 8px 30px #e9a9bd35}
-#letter{display:none;margin:35px auto 0;padding:26px 22px;max-width:580px;border:1px solid #f4d6df55;border-radius:22px;background:#ffffff0d;backdrop-filter:blur(8px);animation:appear .8s ease both}
-@keyframes appear{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-#letter p{font:16px/1.85 Arial;color:#fff0f2;white-space:pre-line}
-.heart{color:#f4a9c1;font-size:26px}
-.photos{display:none;margin:28px auto 0}
-.photos h2{font-weight:normal;color:var(--gold);font-size:26px}
-.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.gallery img{width:100%;aspect-ratio:4/5;object-fit:cover;border:7px solid #fff8ef;border-bottom-width:22px;border-radius:3px;box-shadow:0 8px 25px #0005;opacity:0}
+
+body{
+margin:0;
+min-height:100vh;
+color:var(--cream);
+font-family:Georgia,serif;
+background:
+radial-gradient(circle at 15% 10%,#623348 0,transparent 28%),
+radial-gradient(circle at 85% 80%,#3e2845 0,transparent 30%),
+linear-gradient(145deg,#120b16,#291522 55%,#100d19);
+overflow-x:hidden
+}
+
+.snow{
+position:fixed;
+inset:0;
+pointer-events:none;
+overflow:hidden
+}
+
+.flake{
+position:absolute;
+top:-10vh;
+color:#fff8f4;
+opacity:.7;
+animation:fall linear infinite
+}
+
+@keyframes fall{
+to{transform:translateY(115vh) rotate(360deg)}
+}
+
+.wrap{
+position:relative;
+width:min(720px,92%);
+margin:auto;
+padding:54px 0 60px;
+text-align:center
+}
+
+.eyebrow{
+color:var(--gold);
+letter-spacing:3px;
+text-transform:uppercase;
+font:12px Arial
+}
+
+.title{
+font-size:clamp(36px,9vw,64px);
+line-height:1.08;
+margin:18px 0 12px;
+font-weight:normal
+}
+
+.intro{
+color:#f3dce5;
+font:16px/1.7 Arial;
+max-width:470px;
+margin:0 auto 28px
+}
+
+button{
+border:1px solid #f5c8d7;
+color:#291522;
+background:linear-gradient(135deg,#f8d8df,#e9a9bd);
+border-radius:999px;
+padding:15px 30px;
+font-size:16px;
+cursor:pointer;
+box-shadow:0 8px 30px #e9a9bd35
+}
+
+#letter{
+display:none;
+margin:35px auto 0;
+padding:26px 22px;
+max-width:580px;
+border:1px solid #f4d6df55;
+border-radius:22px;
+background:#ffffff0d;
+backdrop-filter:blur(8px);
+animation:appear .8s ease both
+}
+
+@keyframes appear{
+from{opacity:0;transform:translateY(14px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+#letter p{
+font:16px/1.85 Arial;
+color:#fff0f2;
+white-space:pre-line
+}
+
+.heart{
+color:#f4a9c1;
+font-size:26px
+}
+
+.photos{
+display:none;
+margin:28px auto 0
+}
+
+.photos h2{
+font-weight:normal;
+color:var(--gold);
+font-size:26px
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px
+}
+
+.gallery img{
+width:100%;
+aspect-ratio:4/5;
+object-fit:cover;
+border:7px solid #fff8ef;
+border-bottom-width:22px;
+border-radius:3px;
+box-shadow:0 8px 25px #0005;
+opacity:0
+}
+
 .gallery img:nth-child(odd){--angle:-2deg}
 .gallery img:nth-child(even){--angle:2deg}
 
 @keyframes photoReveal{
-  from{opacity:0;transform:translateY(40px) scale(.8) rotate(var(--angle))}
-  to{opacity:1;transform:translateY(0) scale(1) rotate(var(--angle))}
+from{
+opacity:0;
+transform:translateY(40px) scale(.8) rotate(var(--angle))
 }
+to{
+opacity:1;
+transform:translateY(0) scale(1) rotate(var(--angle))
+}
+}
+
 .gallery img{
-  animation:photoReveal 1s ease forwards;
+animation:photoReveal 1s ease forwards
 }
+
 .gallery img:nth-child(1){animation-delay:.2s}
 .gallery img:nth-child(2){animation-delay:.6s}
 .gallery img:nth-child(3){animation-delay:1s}
 .gallery img:nth-child(4){animation-delay:1.4s}
 
-.caption{font:12px Arial;color:#e8cbd5;margin-top:18px}
-.music-note{font:13px Arial;color:#f0cbd8;margin-top:18px}
+.caption{
+font:12px Arial;
+color:#e8cbd5;
+margin-top:18px
+}
+
+.music-note{
+font:13px Arial;
+color:#f0cbd8;
+margin-top:18px
+}
+
 audio{display:none}
+
+/* Счётчик дней */
+.counter{
+margin:28px auto 0;
+padding:22px 15px;
+max-width:400px;
+border:1px solid #f4d6df55;
+border-radius:20px;
+background:#ffffff0d
+}
+
+.counter-title{
+color:var(--gold);
+font:14px Arial;
+letter-spacing:1px
+}
+
+.counter-number{
+font-size:48px;
+color:#f6c6d7;
+margin:12px 0 5px
+}
+
+.counter-subtitle{
+font:13px Arial;
+color:#f3dce5
+}
+
+/* Сердечки при касании */
+.tap-heart{
+position:fixed;
+z-index:9999;
+pointer-events:none;
+font-size:24px;
+animation:heartFly 1.2s ease-out forwards
+}
+
+@keyframes heartFly{
+0%{
+opacity:1;
+transform:translate(-50%,-50%) scale(.5)
+}
+50%{opacity:1}
+100%{
+opacity:0;
+transform:translate(calc(-50% + var(--drift)),-110px) scale(1.5)
+}
+}
 </style>
 </head>
 
 <body>
+
 <div class="snow" id="snow"></div>
 
 <main class="wrap">
-<div class="eyebrow">С Новым 2027 годом</div>
-<h1 class="title">Для самой особенной<br>девушки ❤️</h1>
 
-<p class="intro">Я приготовил для тебя кое-что маленькое, но сделанное с теплом.</p>
+<div class="eyebrow">С Новым 2027 годом</div>
+
+<h1 class="title">
+Для самой особенной<br>девушки ❤️
+</h1>
+
+<p class="intro">
+Я приготовил для тебя кое-что маленькое, но сделанное с теплом.
+</p>
 
 <button id="reveal">Нажми на меня ♡</button>
 
 <section id="letter">
+
 <div class="heart">♡</div>
-<h2 style="font-weight:normal;color:#f6d99a">С Новым годом!</h2>
+
+<h2 style="font-weight:normal;color:#f6d99a">
+С Новым годом!
+</h2>
 
 <p>Спасибо тебе за все тёплые моменты, которые мы разделили.
 Я рад, что в этом году мы стали ближе и что ты появилась в моей жизни.
 Пусть новый год принесёт тебе много радости, улыбок и исполнения желаний.
 Я хочу, чтобы впереди у нас было ещё много прогулок, разговоров и счастливых воспоминаний.
-С Новым годом! ❤️</p>
+С Новым годом! ❤️
+</p>
 
 <div class="music-note">♫ Наша песня ❤️</div>
+
 <audio id="song" src="./music/music.mp3" preload="auto"></audio>
+
 </section>
 
+<!-- Счётчик -->
+<section class="counter">
+
+<div class="counter-title">МЫ ВМЕСТЕ УЖЕ ❤️</div>
+
+<div class="counter-number" id="days">0</div>
+
+<div class="counter-subtitle">
+дней нашей маленькой истории
+</div>
+
+</section>
+
+<!-- Фотографии -->
 <section class="photos" id="photos">
+
 <h2>Наши моменты ✨</h2>
+
 <div class="gallery">
+
 <img src="./photos/photo1.jpg" alt="Наше фото 1">
 <img src="./photos/photo2.jpg" alt="Наше фото 2">
 <img src="./photos/photo3.jpg" alt="Наше фото 3">
 <img src="./photos/photo4.jpg" alt="Наше фото 4">
+
 </div>
-<div class="caption">Каждый из этих моментов мне дорог.</div>
+
+<div class="caption">
+Каждый из этих моментов мне дорог.
+</div>
+
 </section>
 
-<div class="caption">Сделано с теплом специально для тебя ✨</div>
+<div class="caption">
+Сделано с теплом специально для тебя ✨
+</div>
+
 </main>
 
 <script>
+
+// Снег
 const snow=document.getElementById('snow');
 
 for(let i=0;i<36;i++){
@@ -101,13 +319,79 @@ f.style.fontSize=(9+Math.random()*13)+'px';
 snow.appendChild(f);
 }
 
+// Счётчик дней с 6 декабря 2026 года
+function updateDays(){
+
+const start=new Date(2026,11,6);
+const today=new Date();
+
+const startDay=new Date(
+start.getFullYear(),
+start.getMonth(),
+start.getDate()
+);
+
+const todayDay=new Date(
+today.getFullYear(),
+today.getMonth(),
+today.getDate()
+);
+
+const days=Math.max(
+0,
+Math.floor((todayDay-startDay)/86400000)
+);
+
+document.getElementById('days').textContent=days;
+
+}
+
+updateDays();
+setInterval(updateDays,60000);
+
+// Открытие письма и музыки
 document.getElementById('reveal').addEventListener('click',()=>{
+
 document.getElementById('letter').style.display='block';
+
 document.getElementById('photos').style.display='block';
+
 document.getElementById('song').play().catch(()=>{});
+
 document.getElementById('reveal').textContent='С Новым годом ❤️';
+
 document.getElementById('reveal').disabled=true;
+
 });
+
+// Сердечки при нажатии
+document.addEventListener('pointerdown',(event)=>{
+
+const heart=document.createElement('span');
+
+heart.className='tap-heart';
+
+const hearts=['❤️','💕','💗','♡','💖'];
+
+heart.textContent=hearts[
+Math.floor(Math.random()*hearts.length)
+];
+
+heart.style.left=event.clientX+'px';
+heart.style.top=event.clientY+'px';
+
+heart.style.setProperty(
+'--drift',
+(Math.random()*60-30)+'px'
+);
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),1200);
+
+});
+
 </script>
+
 </body>
 </html>
