@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -127,12 +126,8 @@ button:disabled {
   opacity: .8;
 }
 
-#letter,
-.photos {
-  display: none;
-}
-
 #letter {
+  display: none;
   margin-top: 35px;
   padding: 25px 20px;
   border: 1px solid #d9b978;
@@ -144,11 +139,35 @@ button:disabled {
   animation: appear 1s ease;
 }
 
+#letter h2 {
+  color: var(--gold);
+}
+
+#showPhotos {
+  display: none;
+  margin: 25px auto 10px;
+  padding: 15px 30px;
+  border: 1px solid var(--gold);
+  border-radius: 30px;
+  background: linear-gradient(135deg, #8b344b, #552239);
+  color: var(--cream);
+  font-family: Georgia, serif;
+  font-size: 17px;
+  cursor: pointer;
+  box-shadow: 0 0 18px #dba85c55;
+  animation: appear 1s ease;
+}
+
+#showPhotos:active {
+  transform: scale(.96);
+}
+
 .photos {
   margin-top: 35px;
   display: none;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
+  scroll-margin-top: 30px;
 }
 
 .polaroid {
@@ -211,8 +230,13 @@ footer {
 }
 
 @media (max-width: 380px) {
-  h1 { font-size: 28px; }
-  .container { padding-top: 85px; }
+  h1 {
+    font-size: 28px;
+  }
+
+  .container {
+    padding-top: 85px;
+  }
 }
 </style>
 </head>
@@ -240,7 +264,8 @@ footer {
   <button id="reveal">Нажми на меня❤️:)</button>
 
   <section id="letter">
-    <h2 style="color:var(--gold)">Для тебя ❤️</h2>
+
+    <h2>Для тебя ❤️</h2>
 
     Это поздравление для тебя от меня!❤️
     Спасибо тебе за все наши тёплые моменты которые мы вместе провели!
@@ -252,14 +277,23 @@ footer {
     Пусть этот новый год принесет тебе много улыбок, счастья и исполнения всех твоих желаний!
     Я хочу чтобы у нас было ещё много прогулок, тёплых моментов и много хорошего!
     Я люблю тебя, моя Дилёк💘
-    
+
     <br><br>
     С Новым годом! ❤️
 
     <audio id="song" preload="auto" loop>
       <source src="./music/music.mp3" type="audio/mpeg">
     </audio>
+
   </section>
+
+  <!-- Кнопка наших моментов -->
+
+  <button id="showPhotos">
+    Наши моменты ❤️
+  </button>
+
+  <!-- Фотографии -->
 
   <section class="photos" id="photos">
 
@@ -292,52 +326,105 @@ footer {
 </main>
 
 <script>
-// Снег
+
+// ❄️ Снег
+
 const snow = document.getElementById('snow');
 
 for (let i = 0; i < 36; i++) {
   const flake = document.createElement('span');
+
   flake.className = 'flake';
   flake.textContent = '❄';
+
   flake.style.left = Math.random() * 100 + '%';
-  flake.style.animationDuration = (7 + Math.random() * 9) + 's';
-  flake.style.animationDelay = (-Math.random() * 15) + 's';
-  flake.style.fontSize = (9 + Math.random() * 13) + 'px';
+  flake.style.animationDuration =
+    (7 + Math.random() * 9) + 's';
+
+  flake.style.animationDelay =
+    (-Math.random() * 15) + 's';
+
+  flake.style.fontSize =
+    (9 + Math.random() * 13) + 'px';
+
   snow.appendChild(flake);
 }
 
-// Кнопка
-document.getElementById('reveal').addEventListener('click', async () => {
-  document.getElementById('letter').style.display = 'block';
-  document.getElementById('photos').style.display = 'grid';
+// 💌 Открытие письма
 
-  const song = document.getElementById('song');
-  try {
-    await song.play();
-  } catch (error) {
-    console.log('Музыка не запустилась автоматически:', error);
+document.getElementById('reveal').addEventListener(
+  'click',
+  async () => {
+
+    document.getElementById('letter').style.display =
+      'block';
+
+    document.getElementById('showPhotos').style.display =
+      'block';
+
+    const button = document.getElementById('reveal');
+
+    button.textContent = 'С Новым годом ❤️';
+    button.disabled = true;
+
+    const song = document.getElementById('song');
+
+    try {
+      await song.play();
+    } catch (error) {
+      console.log('Музыка не запустилась:', error);
+    }
   }
+);
 
-  const button = document.getElementById('reveal');
-  button.textContent = 'С Новым годом ❤️';
-  button.disabled = true;
-});
+// 📸 Открытие наших моментов
 
-// Сердечки при касании
+document.getElementById('showPhotos').addEventListener(
+  'click',
+  () => {
+
+    const photos = document.getElementById('photos');
+
+    const button = document.getElementById('showPhotos');
+
+    photos.style.display = 'grid';
+
+    button.textContent = 'Наши моменты ❤️';
+    button.disabled = true;
+
+    photos.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+  }
+);
+
+// ❤️ Сердечки при касании
+
 document.addEventListener('pointerdown', (event) => {
+
   const heart = document.createElement('span');
+
   heart.className = 'tap-heart';
 
   const hearts = ['❤️', '💕', '💗', '💘'];
-  heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+
+  heart.textContent =
+    hearts[Math.floor(Math.random() * hearts.length)];
 
   heart.style.left = event.clientX + 'px';
   heart.style.top = event.clientY + 'px';
-  heart.style.setProperty('--drift', (Math.random() * 60 - 30) + 'px');
+
+  heart.style.setProperty(
+    '--drift',
+    (Math.random() * 60 - 30) + 'px'
+  );
 
   document.body.appendChild(heart);
+
   setTimeout(() => heart.remove(), 1200);
 });
+
 </script>
 
 </body>
