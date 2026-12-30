@@ -2,428 +2,1027 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#170d17">
 <title>Письмо для моей любимой девочки❤️</title>
 
 <style>
 :root {
-  --gold: #f6d99a;
-  --cream: #fff4e8;
-  --red: #7b263d;
-  --green: #234b38;
+    --gold: #f6d99a;
+    --cream: #fff4e8;
 }
 
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: Georgia, serif;
-  color: var(--cream);
-  text-align: center;
-  background:
-    radial-gradient(ellipse at top, #633044 0%, transparent 55%),
-    linear-gradient(160deg, #170d17, #321322 55%, #10251d);
-  overflow-x: hidden;
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    color: var(--cream);
+    text-align: center;
+    background:
+        radial-gradient(
+            ellipse at top,
+            #633044 0%,
+            transparent 55%
+        ),
+        linear-gradient(
+            160deg,
+            #170d17,
+            #321322 55%,
+            #10251d
+        );
+    overflow-x: hidden;
 }
 
+/* Гирлянда */
+
 .lights {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 55px;
-  display: flex;
-  justify-content: space-around;
-  z-index: 5;
-  pointer-events: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 55px;
+    display: flex;
+    justify-content: space-around;
+    z-index: 5;
+    pointer-events: none;
 }
 
 .lights span {
-  width: 10px;
-  height: 15px;
-  border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 0 12px var(--gold);
-  animation: blink 1.5s infinite alternate;
+    width: 10px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 12px var(--gold);
+    animation: blink 1.5s infinite alternate;
 }
 
 .lights span:nth-child(2n) {
-  background: #e88b9c;
-  box-shadow: 0 0 12px #e88b9c;
-  animation-delay: .5s;
+    background: #e88b9c;
+    box-shadow: 0 0 12px #e88b9c;
+    animation-delay: .5s;
 }
 
 .lights span:nth-child(3n) {
-  background: #83c69a;
-  box-shadow: 0 0 12px #83c69a;
-  animation-delay: 1s;
+    background: #83c69a;
+    box-shadow: 0 0 12px #83c69a;
+    animation-delay: 1s;
 }
 
 @keyframes blink {
-  from { opacity: .4; }
-  to { opacity: 1; }
+    from { opacity: .4; }
+    to { opacity: 1; }
+}
+
+/* Снег и искорки */
+
+#snow,
+#sparkles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
 }
 
 #snow {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 10;
-  overflow: hidden;
+    z-index: 10;
+}
+
+#sparkles {
+    z-index: 1;
 }
 
 .flake {
-  position: absolute;
-  top: -30px;
-  color: white;
-  opacity: .8;
-  animation: snowfall linear infinite;
+    position: absolute;
+    top: -30px;
+    color: white;
+    animation: snowfall linear infinite;
 }
 
 @keyframes snowfall {
-  to {
-    transform: translateY(110vh) rotate(360deg);
-  }
+    from {
+        transform: translate(0, 0) rotate(0);
+    }
+
+    50% {
+        margin-left: 18px;
+    }
+
+    to {
+        transform: translate(-15px, 110vh) rotate(360deg);
+    }
 }
 
+.sparkle {
+    position: absolute;
+    top: -10px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 10px 3px #e9bc6a;
+    animation: fall 5s linear infinite;
+}
+
+@keyframes fall {
+    from {
+        transform: translateY(0);
+        opacity: 0;
+    }
+
+    15%, 75% {
+        opacity: .7;
+    }
+
+    to {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+
+/* Основная страница */
+
 .container {
-  position: relative;
-  z-index: 2;
-  max-width: 650px;
-  margin: auto;
-  padding: 100px 20px 50px;
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+    margin: auto;
+    padding: 100px 20px 65px;
 }
 
 h1 {
-  color: var(--gold);
-  font-size: 34px;
-  text-shadow: 0 0 15px #e4b96c66;
+    color: var(--gold);
+    font-size: clamp(27px, 7vw, 34px);
+    line-height: 1.3;
+    text-shadow: 0 0 15px #e4b96c66;
 }
 
 .subtitle {
-  font-size: 17px;
-  line-height: 1.7;
-  color: #f5dfd6;
+    font-size: 17px;
+    line-height: 1.7;
+    color: #f5dfd6;
 }
+
+/* Кнопки */
 
 button {
-  margin-top: 25px;
-  padding: 15px 28px;
-  border: 1px solid var(--gold);
-  border-radius: 30px;
-  background: linear-gradient(135deg, #8b344b, #552239);
-  color: white;
-  font-size: 16px;
-  cursor: pointer;
-  box-shadow: 0 0 18px #dba85c44;
+    margin-top: 25px;
+    padding: 15px 28px;
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    background: linear-gradient(
+        135deg,
+        #8b344b,
+        #552239
+    );
+    color: white;
+    font: 16px Georgia, serif;
+    cursor: pointer;
+    box-shadow: 0 0 18px #dba85c44;
+    transition: transform .2s, box-shadow .3s;
 }
 
-button:disabled {
-  opacity: .8;
+button:hover {
+    box-shadow: 0 0 25px #dba85c88;
 }
 
-#letter {
-  display: none;
-  margin-top: 35px;
-  padding: 25px 20px;
-  border: 1px solid #d9b978;
-  border-radius: 18px;
-  background: #28151de8;
-  box-shadow: 0 0 25px #0005;
-  line-height: 1.9;
-  font-size: 17px;
-  animation: appear 1s ease;
+button:active {
+    transform: scale(.96);
 }
 
-#letter h2 {
-  color: var(--gold);
+button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
 }
 
-#showPhotos {
-  display: none;
-  margin: 25px auto 10px;
-  padding: 15px 30px;
-  border: 1px solid var(--gold);
-  border-radius: 30px;
-  background: linear-gradient(135deg, #8b344b, #552239);
-  color: var(--cream);
-  font-family: Georgia, serif;
-  font-size: 17px;
-  cursor: pointer;
-  box-shadow: 0 0 18px #dba85c55;
-  animation: appear 1s ease;
+[hidden] {
+    display: none !important;
 }
 
-#showPhotos:active {
-  transform: scale(.96);
+/* Анимированный конверт */
+
+.envelope {
+    font-size: 85px;
+    margin: 30px auto;
+    filter: drop-shadow(0 0 15px #dba85c77);
+    animation: float 3s ease-in-out infinite;
 }
 
-.photos {
-  margin-top: 35px;
-  display: none;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-  scroll-margin-top: 30px;
+@keyframes float {
+    50% {
+        transform: translateY(-9px);
+    }
 }
 
-.polaroid {
-  padding: 9px 9px 16px;
-  background: #fff4e8;
-  border: 3px solid var(--gold);
-  border-radius: 5px;
-  color: #482535;
-  box-shadow: 0 5px 20px #0007;
-  transform: rotate(-2deg);
-  animation: appear 1s ease;
-}
+/* Плавное появление */
 
-.polaroid:nth-child(even) {
-  transform: rotate(2deg);
-}
-
-.polaroid img {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  display: block;
-  border: 1px solid #d6c2a5;
-}
-
-.polaroid p {
-  margin: 10px 0 0;
-  font-size: 14px;
+.appear {
+    animation: appear .9s ease both;
 }
 
 @keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-  }
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
+/* Письмо */
+
+#letter {
+    margin-top: 35px;
+    padding: 25px 20px;
+    border: 1px solid #d9b978;
+    border-radius: 18px;
+    background: #28151de8;
+    box-shadow: 0 0 25px #0005;
+    line-height: 1.9;
+    font-size: 17px;
+    scroll-margin-top: 25px;
+}
+
+#letter h2 {
+    color: var(--gold);
+}
+
+#letter p {
+    margin: 1em 0;
+}
+
+/* Фотографии в стиле Polaroid */
+
+.photos {
+    margin-top: 35px;
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    scroll-margin-top: 35px;
+}
+
+.polaroid {
+    padding: 9px 9px 16px;
+    background: #fff4e8;
+    border: 3px solid var(--gold);
+    border-radius: 5px;
+    color: #482535;
+    box-shadow: 0 5px 20px #0007;
+    transform: rotate(-2deg);
+    cursor: pointer;
+    transition: transform .25s;
+}
+
+.polaroid:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.polaroid:hover {
+    transform: rotate(0) scale(1.03);
+}
+
+.polaroid img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    display: block;
+    border: 1px solid #d6c2a5;
+}
+
+.polaroid p {
+    margin: 10px 0 0;
+    font-size: 14px;
+}
+
+/* Кнопка музыки */
+
+#musicToggle {
+    position: fixed;
+    bottom: calc(
+        15px + env(safe-area-inset-bottom)
+    );
+    right: 15px;
+    z-index: 25;
+    margin: 0;
+    padding: 10px 14px;
+    background: #28151de8;
+}
+
+/* Увеличение фотографий */
+
+dialog {
+    max-width: 92vw;
+    max-height: 90vh;
+    border: 1px solid var(--gold);
+    border-radius: 18px;
+    background: #28151d;
+    color: var(--cream);
+    padding: 15px;
+    text-align: center;
+}
+
+dialog::backdrop {
+    background: #000c;
+}
+
+dialog img {
+    max-width: 100%;
+    max-height: 65vh;
+    object-fit: contain;
+}
+
+dialog button {
+    margin: 10px 5px 0;
+    padding: 10px 18px;
+}
+
+/* Секретное послание */
+
+#secret {
+    margin-top: 30px;
+    padding: 20px;
+    border: 1px solid var(--gold);
+    border-radius: 18px;
+    line-height: 1.7;
+}
+
+#secretHeart {
+    font-size: 55px;
+    color: var(--gold);
+    text-shadow: 0 0 22px #e4b96c;
+    animation: float 3s infinite;
+}
+
+/* Сердечки при нажатии */
+
 .tap-heart {
-  position: fixed;
-  z-index: 20;
-  pointer-events: none;
-  animation: heartUp 1.2s ease-out forwards;
+    position: fixed;
+    z-index: 20;
+    pointer-events: none;
+    animation: heartUp 1.2s ease-out forwards;
 }
 
 @keyframes heartUp {
-  to {
-    opacity: 0;
-    transform: translate(var(--drift), -100px) scale(1.5);
-  }
+    to {
+        opacity: 0;
+        transform:
+            translate(var(--drift), -100px)
+            scale(1.5);
+    }
 }
+
+/* Подвал */
 
 footer {
-  margin-top: 40px;
-  padding-bottom: 25px;
-  color: #d8b9a9;
-  font-size: 13px;
+    margin-top: 40px;
+    padding-bottom: 25px;
+    color: #d8b9a9;
+    font-size: 13px;
 }
+
+/* Адаптация под телефон */
 
 @media (max-width: 380px) {
-  h1 {
-    font-size: 28px;
-  }
+    .container {
+        padding-top: 85px;
+    }
 
-  .container {
-    padding-top: 85px;
-  }
+    .photos {
+        gap: 12px;
+    }
+
+    .polaroid p {
+        font-size: 12px;
+    }
 }
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
 </style>
 </head>
 
 <body>
 
-<div class="lights">
-  <span></span><span></span><span></span><span></span>
-  <span></span><span></span><span></span><span></span>
-  <span></span><span></span><span></span><span></span>
+<!-- Новогодняя гирлянда -->
+
+<div class="lights" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
 </div>
 
-<div id="snow"></div>
+<!-- Снег и золотые искорки -->
+
+<div id="snow" aria-hidden="true"></div>
+<div id="sparkles" aria-hidden="true"></div>
 
 <main class="container">
 
-  <h1>Для моей любимой девушки❤️</h1>
+    <!-- Начальная страница -->
 
-  <p class="subtitle">
-    В этот Новый год я хочу подарить тебе кое-что особенное...
-    <br>
-    Небольшую частичку того, что я чувствую.
-  </p>
+    <section id="intro">
 
-  <button id="reveal">Нажми на меня❤️:)</button>
+        <div class="envelope" aria-hidden="true">
+            ✉️
+        </div>
 
-  <section id="letter">
+        <h1>
+            Для моей любимой девушки❤️
+        </h1>
 
-    <h2>Для тебя ❤️</h2>
+        <p class="subtitle">
+            В этот Новый год я хочу подарить
+            тебе кое-что особенное...
+            <br>
+            Небольшую частичку того,
+            что я чувствую.
+        </p>
 
-    Это поздравление для тебя от меня!❤️
-    Спасибо тебе за все наши тёплые моменты которые мы вместе провели!
-    Я очень рад что ты у меня появилась.
-    Ты это чего мне не хватало больше всего на свете!
-    Я благодарю тебя за то что ты подарила мне свою любовь, тепло и заботу!
-    Теперь хочу поздравить тебя с Новым Годом, желаю тебе всего самого наилучшего, надеюсь
-    ты поступишь в свой будущий университет на грант и что у тебя все получится!
-    Пусть этот новый год принесет тебе много улыбок, счастья и исполнения всех твоих желаний!
-    Я хочу чтобы у нас было ещё много прогулок, тёплых моментов и много хорошего!
-    Я люблю тебя, моя Дилёк💘
+        <button id="reveal">
+            Открыть письмо ❤️
+        </button>
 
-    <br><br>
-    С Новым годом! ❤️
+    </section>
 
-    <audio id="song" preload="auto" loop>
-      <source src="./music/music.mp3" type="audio/mpeg">
-    </audio>
+    <!-- Основное письмо -->
 
-  </section>
+    <section id="letter" hidden class="appear">
 
-  <!-- Кнопка наших моментов -->
+        <h2>Для тебя ❤️</h2>
 
-  <button id="showPhotos">
-    Наши моменты ❤️
-  </button>
+        <p>
+            Это поздравление для тебя
+            от меня!❤️ Спасибо тебе за
+            все наши тёплые моменты,
+            которые мы вместе провели!
+            Я очень рад, что ты у меня
+            появилась.
+        </p>
 
-  <!-- Фотографии -->
+        <p>
+            Ты — это то, чего мне не
+            хватало больше всего на свете!
+            Я благодарю тебя за то, что
+            ты подарила мне свою любовь,
+            тепло и заботу!
+        </p>
 
-  <section class="photos" id="photos">
+        <p>
+            Теперь хочу поздравить тебя
+            с Новым годом, желаю тебе
+            всего самого наилучшего.
+            Надеюсь, ты поступишь в свой
+            будущий университет на грант
+            и что у тебя всё получится!
+        </p>
 
-    <div class="polaroid">
-      <img src="./photos/photo1.jpg" alt="Наше фото 1">
-      <p>Наш момент ❤️</p>
+        <p>
+            Пусть этот Новый год принесёт
+            тебе много улыбок, счастья
+            и исполнения всех твоих
+            желаний! Я хочу, чтобы у нас
+            было ещё много прогулок,
+            тёплых моментов и много
+            хорошего!
+        </p>
+
+        <p>
+            Я люблю тебя, моя Дилёк💘
+        </p>
+
+        <p>
+            С Новым годом! ❤️
+        </p>
+
+    </section>
+
+    <!-- Кнопка воспоминаний -->
+
+    <div id="momentsArea" hidden class="appear">
+
+        <button
+            id="showPhotos"
+            aria-expanded="false"
+            aria-controls="photos"
+        >
+            Наши моменты ❤️
+        </button>
+
+        <!-- Фотографии -->
+
+        <section
+            class="photos"
+            id="photos"
+            hidden
+        >
+
+            <div
+                class="polaroid"
+                tabindex="0"
+                role="button"
+                aria-label="Открыть фото 1"
+            >
+                <img
+                    src="./photos/photo1.jpg"
+                    alt="Наше фото 1"
+                >
+                <p>Наш момент ❤️</p>
+            </div>
+
+            <div
+                class="polaroid"
+                tabindex="0"
+                role="button"
+                aria-label="Открыть фото 2"
+            >
+                <img
+                    src="./photos/photo2.jpg"
+                    alt="Наше фото 2"
+                >
+                <p>С тобой тепло</p>
+            </div>
+
+            <div
+                class="polaroid"
+                tabindex="0"
+                role="button"
+                aria-label="Открыть фото 3"
+            >
+                <img
+                    src="./photos/photo3.jpg"
+                    alt="Наше фото 3"
+                >
+                <p>Маленькие воспоминания</p>
+            </div>
+
+            <div
+                class="polaroid"
+                tabindex="0"
+                role="button"
+                aria-label="Открыть фото 4"
+            >
+                <img
+                    src="./photos/photo4.jpg"
+                    alt="Наше фото 4"
+                >
+                <p>Их будет ещё больше ❤️</p>
+            </div>
+
+        </section>
+
+        <!-- Секретная кнопка -->
+
+        <button
+            id="showSecret"
+            hidden
+            aria-expanded="false"
+            aria-controls="secret"
+        >
+            И ещё кое-что... ❤️
+        </button>
+
+        <!-- Секретное послание -->
+
+        <section
+            id="secret"
+            hidden
+            class="appear"
+        >
+
+            <div
+                id="secretHeart"
+                aria-hidden="true"
+            >
+                ♡
+            </div>
+
+            <p>
+                Спасибо, что стала частью
+                моего года. Надеюсь, впереди
+                нас ждёт ещё много тёплых
+                воспоминаний. ❤️
+            </p>
+
+            <h2>
+                С Новым годом! ❤️
+            </h2>
+
+        </section>
+
     </div>
 
-    <div class="polaroid">
-      <img src="./photos/photo2.jpg" alt="Наше фото 2">
-      <p>С тобой тепло</p>
-    </div>
+    <!-- Подпись -->
 
-    <div class="polaroid">
-      <img src="./photos/photo3.jpg" alt="Наше фото 3">
-      <p>Маленькие воспоминания</p>
-    </div>
-
-    <div class="polaroid">
-      <img src="./photos/photo4.jpg" alt="Наше фото 4">
-      <p>Их будет ещё больше ❤️</p>
-    </div>
-
-  </section>
-
-  <footer>
-    Сделано с теплом и любовью ❤️
-  </footer>
+    <footer>
+        Сделано с теплом и любовью ❤️
+    </footer>
 
 </main>
 
+<!-- Музыка -->
+
+<audio
+    id="song"
+    preload="none"
+    loop
+    src="./music/music.mp3"
+>
+</audio>
+
+<button
+    id="musicToggle"
+    hidden
+    aria-label="Включить музыку"
+>
+    🎵
+</button>
+
+<!-- Окно просмотра фотографий -->
+
+<dialog
+    id="viewer"
+    aria-label="Просмотр фотографии"
+>
+
+    <img id="viewerImage" alt="">
+
+    <p id="viewerCaption"></p>
+
+    <button
+        id="prev"
+        aria-label="Предыдущее фото"
+    >
+        ←
+    </button>
+
+    <button id="closeViewer">
+        Закрыть
+    </button>
+
+    <button
+        id="next"
+        aria-label="Следующее фото"
+    >
+        →
+    </button>
+
+</dialog>
+
 <script>
 
-// ❄️ Снег
+/* Быстрый доступ к элементам */
 
-const snow = document.getElementById('snow');
+const $ = id =>
+    document.getElementById(id);
+
+/* Создание падающего снега */
+
+const snow = $("snow");
+const sparkles = $("sparkles");
 
 for (let i = 0; i < 36; i++) {
-  const flake = document.createElement('span');
 
-  flake.className = 'flake';
-  flake.textContent = '❄';
+    const f = document.createElement("span");
 
-  flake.style.left = Math.random() * 100 + '%';
-  flake.style.animationDuration =
-    (7 + Math.random() * 9) + 's';
+    f.className = "flake";
+    f.textContent = "❄";
 
-  flake.style.animationDelay =
-    (-Math.random() * 15) + 's';
+    f.style.left =
+        Math.random() * 100 + "%";
 
-  flake.style.fontSize =
-    (9 + Math.random() * 13) + 'px';
+    f.style.animationDuration =
+        7 + Math.random() * 9 + "s";
 
-  snow.appendChild(flake);
+    f.style.animationDelay =
+        -Math.random() * 15 + "s";
+
+    f.style.fontSize =
+        9 + Math.random() * 13 + "px";
+
+    f.style.opacity =
+        .35 + Math.random() * .55;
+
+    snow.appendChild(f);
 }
 
-// 💌 Открытие письма
+/* Создание золотых искорок */
 
-document.getElementById('reveal').addEventListener(
-  'click',
-  async () => {
+for (let i = 0; i < 12; i++) {
 
-    document.getElementById('letter').style.display =
-      'block';
+    const s = document.createElement("span");
 
-    document.getElementById('showPhotos').style.display =
-      'block';
+    s.className = "sparkle";
 
-    const button = document.getElementById('reveal');
+    s.style.left =
+        Math.random() * 100 + "%";
 
-    button.textContent = 'С Новым годом ❤️';
-    button.disabled = true;
+    s.style.animationDelay =
+        -Math.random() * 5 + "s";
 
-    const song = document.getElementById('song');
+    s.style.animationDuration =
+        4 + Math.random() * 5 + "s";
+
+    sparkles.appendChild(s);
+}
+
+/* Управление музыкой */
+
+const song = $("song");
+const music = $("musicToggle");
+
+function updateMusic() {
+
+    music.textContent =
+        song.paused ? "🔇" : "🎵";
+
+    music.setAttribute(
+        "aria-label",
+        song.paused
+            ? "Включить музыку"
+            : "Выключить музыку"
+    );
+
+    music.setAttribute(
+        "aria-pressed",
+        String(!song.paused)
+    );
+}
+
+song.addEventListener("play", updateMusic);
+song.addEventListener("pause", updateMusic);
+
+async function toggleMusic() {
 
     try {
-      await song.play();
-    } catch (error) {
-      console.log('Музыка не запустилась:', error);
+
+        if (song.paused) {
+            await song.play();
+        } else {
+            song.pause();
+        }
+
+    } catch (e) {
+
+        music.textContent = "🔇";
+        music.title =
+            "Музыку не удалось загрузить";
     }
-  }
-);
+}
 
-// 📸 Открытие наших моментов
+/* Открытие письма */
 
-document.getElementById('showPhotos').addEventListener(
-  'click',
-  () => {
+$("reveal").addEventListener("click", () => {
 
-    const photos = document.getElementById('photos');
+    $("intro").hidden = true;
 
-    const button = document.getElementById('showPhotos');
+    $("letter").hidden = false;
 
-    photos.style.display = 'grid';
+    $("momentsArea").hidden = false;
 
-    button.textContent = 'Наши моменты ❤️';
-    button.disabled = true;
+    music.hidden = false;
 
-    photos.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start'
+    updateMusic();
+
+    toggleMusic();
+
+    $("letter").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
     });
-  }
+});
+
+/* Включение и выключение музыки */
+
+music.addEventListener(
+    "click",
+    toggleMusic
 );
 
-// ❤️ Сердечки при касании
+/* Показ фотографий */
 
-document.addEventListener('pointerdown', (event) => {
+$("showPhotos").addEventListener(
+    "click",
+    () => {
 
-  const heart = document.createElement('span');
+        $("photos").hidden = false;
 
-  heart.className = 'tap-heart';
+        $("showPhotos").hidden = true;
 
-  const hearts = ['❤️', '💕', '💗', '💘'];
+        $("showPhotos").setAttribute(
+            "aria-expanded",
+            "true"
+        );
 
-  heart.textContent =
-    hearts[Math.floor(Math.random() * hearts.length)];
+        $("showSecret").hidden = false;
 
-  heart.style.left = event.clientX + 'px';
-  heart.style.top = event.clientY + 'px';
+        $("photos").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+);
 
-  heart.style.setProperty(
-    '--drift',
-    (Math.random() * 60 - 30) + 'px'
-  );
+/* Открытие секретного послания */
 
-  document.body.appendChild(heart);
+$("showSecret").addEventListener(
+    "click",
+    () => {
 
-  setTimeout(() => heart.remove(), 1200);
+        $("secret").hidden = false;
+
+        $("showSecret").hidden = true;
+
+        $("showSecret").setAttribute(
+            "aria-expanded",
+            "true"
+        );
+
+        $("secret").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+);
+
+/* Просмотр фотографий */
+
+const cards = [
+    ...document.querySelectorAll(".polaroid")
+];
+
+let current = 0;
+
+let lastCard = null;
+
+function renderPhoto() {
+
+    const img =
+        cards[current].querySelector("img");
+
+    $("viewerImage").src = img.src;
+
+    $("viewerImage").alt = img.alt;
+
+    $("viewerCaption").textContent =
+        cards[current]
+            .querySelector("p")
+            .textContent;
+}
+
+function openPhoto(i) {
+
+    current = i;
+
+    lastCard = cards[i];
+
+    renderPhoto();
+
+    if (
+        typeof $("viewer").showModal
+        === "function"
+    ) {
+        $("viewer").showModal();
+    }
+}
+
+/* Нажатие на фотографию */
+
+cards.forEach((card, i) => {
+
+    card.addEventListener(
+        "click",
+        () => openPhoto(i)
+    );
+
+    card.addEventListener(
+        "keydown",
+        e => {
+
+            if (
+                e.key === "Enter" ||
+                e.key === " "
+            ) {
+
+                e.preventDefault();
+
+                openPhoto(i);
+            }
+        }
+    );
 });
+
+/* Предыдущая фотография */
+
+$("prev").addEventListener("click", () => {
+
+    current =
+        (current - 1 + cards.length)
+        % cards.length;
+
+    renderPhoto();
+});
+
+/* Следующая фотография */
+
+$("next").addEventListener("click", () => {
+
+    current =
+        (current + 1)
+        % cards.length;
+
+    renderPhoto();
+});
+
+/* Закрытие фотографии */
+
+$("closeViewer").addEventListener(
+    "click",
+    () => $("viewer").close()
+);
+
+$("viewer").addEventListener(
+    "close",
+    () => lastCard?.focus()
+);
+
+/* Сердечки при нажатии на экран */
+
+let lastHeart = 0;
+
+document.addEventListener(
+    "pointerdown",
+    e => {
+
+        if (
+            Date.now() - lastHeart < 100
+        ) return;
+
+        lastHeart = Date.now();
+
+        const h =
+            document.createElement("span");
+
+        h.className = "tap-heart";
+
+        const hearts = [
+            "❤️",
+            "💕",
+            "💗",
+            "💘"
+        ];
+
+        h.textContent =
+            hearts[
+                Math.floor(
+                    Math.random() *
+                    hearts.length
+                )
+            ];
+
+        h.style.left = e.clientX + "px";
+
+        h.style.top = e.clientY + "px";
+
+        h.style.setProperty(
+            "--drift",
+            Math.random() * 60 - 30 + "px"
+        );
+
+        document.body.appendChild(h);
+
+        setTimeout(
+            () => h.remove(),
+            1200
+        );
+    }
+);
 
 </script>
 
